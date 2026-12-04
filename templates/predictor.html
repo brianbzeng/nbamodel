@@ -94,7 +94,7 @@
           {% endif %}
         </div>
 
-        {% if game.context or game.logistic_comparison %}
+        {% if game.context or game.model_comparison %}
         <details class="prediction-inputs">
           <summary>Context</summary>
           {% if game.saved_at %}
@@ -104,15 +104,15 @@
             <p>Player availability moved the random forest’s home win chance by {{ game.player_impact }} percentage points.</p>
           {% endif %}
           <div class="prediction-context-grid">
-            {% if game.logistic_comparison %}
+            {% if game.model_comparison %}
             <div>
-              <p><strong>Logistic regression</strong></p>
+              <p><strong>{{ game.model_comparison.name }}</strong></p>
               <ul>
-                <li><span>{{ game.team_codes[0] }}</span><span>{{ game.logistic_comparison.away_chance }}</span></li>
-                <li><span>{{ game.team_codes[1] }}</span><span>{{ game.logistic_comparison.home_chance }}</span></li>
+                <li><span>{{ game.team_codes[0] }}</span><span>{{ game.model_comparison.away_chance }}</span></li>
+                <li><span>{{ game.team_codes[1] }}</span><span>{{ game.model_comparison.home_chance }}</span></li>
               </ul>
-              {% if game.logistic_comparison.different_pick %}
-                <p><strong>Models disagree.</strong> Logistic regression favors {{ game.logistic_comparison.different_pick }}.</p>
+              {% if game.model_comparison.different_pick %}
+                <p><strong>Models disagree.</strong> {{ game.model_comparison.name }} favors {{ game.model_comparison.different_pick }}.</p>
               {% endif %}
             </div>
             {% endif %}

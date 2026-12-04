@@ -356,6 +356,15 @@ def test_predictor_shows_logistic_odds_in_context_without_changing_the_official_
     assert "<span>BRK</span><span>50.0%</span>" in tied
     assert "Models disagree." not in tied
 
+    slate.loc[0, "model"] = "logistic"
+    slate.loc[0, "home_win_probability"] = 0.58
+    promoted = client.get("/predictor").get_data(as_text=True)
+    assert 'prediction-pick-label">Logistic regression</span>' in promoted
+    assert "<strong>LA Clippers</strong>" in promoted
+    assert "<strong>Random forest + player impact</strong>" in promoted
+    assert "<span>LAC</span><span>77.0%</span>" in promoted
+    assert "<strong>Logistic regression</strong>" not in promoted
+
 
 def test_predictor_rolls_the_slate_over_at_pacific_midnight(monkeypatch):
     import app as app_module

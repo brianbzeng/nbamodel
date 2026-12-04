@@ -274,16 +274,19 @@ def load_prediction_rows(now: datetime, history: bool) -> list[dict]:
                 model = getattr(replay, "model", "random_forest")
         has_pick = pd.notna(probability)
         pick = (home if probability > 0.5 else away) if has_pick else None
-        logistic_probability = getattr(game, "logistic_home_win_probability", None)
-        logistic_comparison = None
-        if has_live_pick and pd.notna(logistic_probability):
-            logistic_pick = None
-            if logistic_probability != 0.5:
-                logistic_pick = home if logistic_probability > 0.5 else away
-            logistic_comparison = {
-                "away_chance": f"{1 - logistic_probability:.1%}",
-                "home_chance": f"{logistic_probability:.1%}",
-                "different_pick": PREDICTION_TEAM_NAMES.get(logistic_pick, logistic_pick) if logistic_pick != pick else None,
+        comparison_model = PLAYER_IMPACT_MODEL if model == "logistic" else "logistic"
+        comparison_column = "player_impact_home_win_probability" if model == "logistic" else "logistic_home_win_probability"
+        comparison_probability = getattr(game, comparison_column, None)
+        model_comparison = None
+        if has_live_pick and pd.notna(comparison_probability):
+            comparison_pick = None
+            if comparison_probability != 0.5:
+                comparison_pick = home if comparison_probability > 0.5 else away
+            model_comparison = {
+                "name": PREDICTION_MODEL_NAMES[comparison_model],
+                "away_chance": f"{1 - comparison_probability:.1%}",
+                "home_chance": f"{comparison_probability:.1%}",
+                "different_pick": PREDICTION_TEAM_NAMES.get(comparison_pick, comparison_pick) if comparison_pick != pick else None,
             }
         winner = (home if final.home_pts > final.away_pts else away) if history and final is not None else None
         same_day_finals = getattr(game, "same_day_finals", None)
@@ -319,7 +322,7 @@ def load_prediction_rows(now: datetime, history: bool) -> list[dict]:
                 if has_live_pick and model == PLAYER_IMPACT_MODEL and pd.notna(player_impact) and round(player_impact, 1)
                 else None
             ),
-            "logistic_comparison": logistic_comparison,
+            "model_comparison": model_comparison,
             "context": prediction_context(game, saved_reports, has_inputs, team_game_dates) if has_inputs or not history else [],
         })
     return rows

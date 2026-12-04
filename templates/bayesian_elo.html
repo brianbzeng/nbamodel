@@ -101,8 +101,8 @@
       The daily predictor trains a random forest on completed games, including any finals
       already available that day. It prepares the next slate before midnight Pacific and
       refreshes the picks with the latest results and official injury reports until tipoff.
-      The official random forest adjusts for the estimated impact of players on the injury report. Context shows the
-      logistic regression comparison, and History pairs each saved pick with the actual winner.
+      Logistic regression supplies the official pick using team strength, recent form, rest, and injury reports.
+      Context shows the player-impact forest comparison, and History pairs each saved pick with the actual winner.
     </p>
     <p>
       The original benchmark compares logistic regression with random forest on the same

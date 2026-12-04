@@ -50,8 +50,8 @@ At 11:35 and 11:50 p.m. Pacific it prepares the next day's slate so the Today bo
 can switch at midnight. Picks refresh during the day, with extra checks in the
 final hour before tipoff. Each run pulls new finals and official injury reports
 before fitting the random forest and logistic regression on the same pregame
-features. The player-impact forest supplies the official pick, and Context shows
-the logistic comparison, rest days, and links to official injury reports. Picks freeze at
+features. Logistic regression supplies the official pick, and Context shows
+the player-impact forest comparison, rest days, and links to official injury reports. Picks freeze at
 tipoff. History labels archived replays separately and counts only picks saved
 before tipoff in the live record.
 
@@ -68,8 +68,9 @@ and `python daily_predictions.py` in order to refresh a local checkout, or run
 ## Model experiments
 
 Each pregame run records the original random forest as the baseline in
-`baseline_home_win_probability` and the official `rf_player_impact_v1` forecast
-in the same snapshot. This version adds a player-availability adjustment using the same
+`baseline_home_win_probability`, the official logistic probability in
+`logistic_home_win_probability`, and the `rf_player_impact_v1` challenger
+in the same snapshot. The player-impact version adds a player-availability adjustment using the same
 pregame report and up to 30 earlier box scores per player. The adjustment is
 weighted by official status and shrunk toward replacement-level production. The
 coefficient was calibrated on 2025–26 games. When the experiment changes, use a

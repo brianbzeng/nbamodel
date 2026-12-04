@@ -68,12 +68,13 @@ def test_scorecard_matches_latest_valid_pregame_forecast_to_final_once():
     assert results[["game_id", "home_win"]].values.tolist() == [["valid", 1]]
 
 
-def test_scorecard_keeps_baseline_distinct_when_player_impact_becomes_official(capsys):
+@pytest.mark.parametrize("official_model", (PLAYER_IMPACT_MODEL, "logistic"))
+def test_scorecard_keeps_baseline_distinct_when_a_challenger_becomes_official(capsys, official_model):
     predictions = pd.DataFrame([
         forecast("legacy"),
-        forecast("promoted", "2026-11-10", model=PLAYER_IMPACT_MODEL, home_win_probability=0.55,
+        forecast("promoted", "2026-11-10", model=official_model, home_win_probability=0.61,
                  **{BASELINE_PROBABILITY_COLUMN: 0.4}),
-        forecast("missing-baseline", "2026-11-11", model=PLAYER_IMPACT_MODEL, home_win_probability=0.55),
+        forecast("missing-baseline", "2026-11-11", model=official_model, home_win_probability=0.61),
         forecast("legacy-logistic", "2026-11-12", model="logistic_regression", home_win_probability=0.61),
     ])
     finals = pd.DataFrame([
@@ -91,6 +92,30 @@ def test_scorecard_keeps_baseline_distinct_when_player_impact_becomes_official(c
     output = " ".join(capsys.readouterr().out.split())
     assert "Random forest baseline 0/2 correct" in output
     assert "Random forest + player impact 2/2 correct" in output
+
+
+@pytest.mark.parametrize("experiment", SHADOW_EXPERIMENTS, ids=lambda experiment: experiment.key)
+def test_scorecard_accepts_logistic_official_picks_for_each_saved_challenger(experiment):
+    predictions = pd.DataFrame([
+        forecast("promoted", model="logistic", home_win_probability=0.61, **{
+            BASELINE_PROBABILITY_COLUMN: 0.4,
+            experiment.probability_column: 0.55,
+            experiment.version_column: experiment.version,
+        }),
+        forecast("legacy-logistic", "2026-11-10", model="logistic", home_win_probability=0.61, **{
+            experiment.probability_column: 0.55,
+            experiment.version_column: experiment.version,
+        }),
+    ])
+    finals = pd.DataFrame([
+        (pd.Timestamp(f"2026-11-{day:02}"), 2027, "Boston Celtics", "New York Knicks", 110, 109)
+        for day in (9, 10)
+    ], columns=GAME_COLUMNS)
+
+    results = paired_results(predictions, finals, version_column=experiment.version_column,
+                             probability_column=experiment.probability_column)
+
+    assert results[["game_id", BASELINE_PROBABILITY_COLUMN]].values.tolist() == [["promoted", 0.4]]
 
 
 def test_scorecard_reports_matched_cohorts_by_version(capsys):

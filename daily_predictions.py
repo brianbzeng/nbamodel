@@ -243,7 +243,7 @@ def _final_games(events: list[dict], slate: list[dict], as_of: datetime) -> pd.D
 
 
 def _predict_games(matchups: list[dict], as_of: datetime, finals: pd.DataFrame) -> dict[str, dict]:
-    from player_impact import PLAYER_IMPACT_MODEL, player_adjusted_picks
+    from player_impact import player_adjusted_picks
     from predictor import load_optional_team_injuries, predict_slate_models
 
     history = normalize_team_names(clean_games(pd.read_csv(BASELINE_GAMES_FILE)))
@@ -295,17 +295,15 @@ def _predict_games(matchups: list[dict], as_of: datetime, finals: pd.DataFrame) 
                 raise ValueError(f"Invalid home win probability for ESPN game {game_id}.")
             values = {
                 **dict.fromkeys(PICK_VALUES),
-                "home_win_probability": round(probability, 6),
+                "home_win_probability": round(logistic_probability, 6),
                 BASELINE_PROBABILITY_COLUMN: round(probability, 6),
                 LOGISTIC_PROBABILITY_COLUMN: round(logistic_probability, 6),
-                "model": DEFAULT_PREDICTION_MODEL,
+                "model": COMPARISON_MODEL,
                 "same_day_finals": len(same_day_finals),
                 **dict(zip(REST_DAY_COLUMNS, rest_days[game_id])),
             }
             impact_probability = impact_picks.get(game_id)
             if impact_probability is not None and 0 <= impact_probability <= 1:
-                values["home_win_probability"] = round(impact_probability, 6)
-                values["model"] = PLAYER_IMPACT_MODEL
                 values[PLAYER_IMPACT_COLUMN] = round(100 * (impact_probability - probability), 2)
             for spec, picks in experiments:
                 experiment_probability = picks.get(game_id)

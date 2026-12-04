@@ -55,7 +55,7 @@ def paired_results(
     baseline = predictions.get(BASELINE_PROBABILITY_COLUMN, legacy_baseline).fillna(legacy_baseline)
     valid = (
         predictions["predicted_at_utc"].lt(predictions["tipoff_utc"])
-        & predictions["model"].isin((DEFAULT_PREDICTION_MODEL, OFFICIAL_PLAYER_IMPACT_MODEL))
+        & predictions["model"].isin((DEFAULT_PREDICTION_MODEL, OFFICIAL_PLAYER_IMPACT_MODEL, "logistic"))
         & predictions[version_column].notna()
         & baseline.between(0, 1)
         & predictions[probability_column].between(0, 1)
