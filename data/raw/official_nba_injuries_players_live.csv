@@ -19416,6 +19416,11 @@ game_date,team,player_name,status,report_datetime
 2026-12-10,GSW,"Moody, Moses",OUT,2026-12-09 17:30:00
 2026-12-10,GSW,"Payton II, Gary",QUESTIONABLE,2026-12-09 17:30:00
 2026-12-10,GSW,"Porzingis, Kristaps",OUT,2026-12-09 17:30:00
+2026-12-10,GSW,"Butler III, Jimmy",OUT,2026-12-10 21:45:00
+2026-12-10,GSW,"Melton, De'Anthony",OUT,2026-12-10 21:45:00
+2026-12-10,GSW,"Moody, Moses",OUT,2026-12-10 21:45:00
+2026-12-10,GSW,"Payton II, Gary",AVAILABLE,2026-12-10 21:45:00
+2026-12-10,GSW,"Porzingis, Kristaps",OUT,2026-12-10 21:45:00
 2026-12-10,IND,"Furphy, Johnny",OUT,2026-12-09 17:30:00
 2026-12-10,IND,"Jackson, Quenton",OUT,2026-12-09 17:30:00
 2026-12-10,IND,"Sheppard, Ben",OUT,2026-12-09 17:30:00
@@ -19426,6 +19431,11 @@ game_date,team,player_name,status,report_datetime
 2026-12-10,LAC,"Beal, Bradley",OUT,2026-12-10 04:30:00
 2026-12-10,LAC,"Miller, Jordan",OUT,2026-12-10 04:30:00
 2026-12-10,LAC,"Niederhauser, Yanic Konan",QUESTIONABLE,2026-12-10 04:30:00
+2026-12-10,LAC,"Beal, Bradley",OUT,2026-12-10 22:15:00
+2026-12-10,LAC,"Christie, Cam",OUT,2026-12-10 22:15:00
+2026-12-10,LAC,"Martinelli, Nick",OUT,2026-12-10 22:15:00
+2026-12-10,LAC,"Miller, Jordan",OUT,2026-12-10 22:15:00
+2026-12-10,LAC,"Niederhauser, Yanic Konan",OUT,2026-12-10 22:15:00
 2026-12-10,LAL,"Doncic, Luka",OUT,2026-12-10 04:30:00
 2026-12-10,LAL,"Grimes, Quentin",AVAILABLE,2026-12-10 04:30:00
 2026-12-10,LAL,"Thiero, Adou",QUESTIONABLE,2026-12-10 04:30:00
@@ -19498,6 +19508,10 @@ game_date,team,player_name,status,report_datetime
 2026-12-10,PHX,"Williams, Mark",OUT,2026-12-10 04:30:00
 2026-12-10,PHX,"Kennard, Luke",QUESTIONABLE,2026-12-10 19:30:00
 2026-12-10,PHX,"Williams, Mark",OUT,2026-12-10 19:30:00
+2026-12-10,PHX,"Kennard, Luke",OUT,2026-12-10 20:45:00
+2026-12-10,PHX,"Reath, Duop",OUT,2026-12-10 20:45:00
+2026-12-10,PHX,"Timme, Drew",OUT,2026-12-10 20:45:00
+2026-12-10,PHX,"Williams, Mark",OUT,2026-12-10 20:45:00
 2026-12-10,POR,"Holiday, Jrue",OUT,2026-12-10 04:30:00
 2026-12-10,POR,"Krejci, Vit",OUT,2026-12-10 04:30:00
 2026-12-10,POR,"Lillard, Damian",OUT,2026-12-10 04:30:00
@@ -19531,6 +19545,13 @@ game_date,team,player_name,status,report_datetime
 2026-12-10,UTA,"Jackson Jr., Jaren",OUT,2026-12-10 04:30:00
 2026-12-10,UTA,"Markkanen, Lauri",QUESTIONABLE,2026-12-10 04:30:00
 2026-12-10,UTA,"Mykhailiuk, Svi",OUT,2026-12-10 04:30:00
+2026-12-10,UTA,"Aidoo, Jonas",OUT,2026-12-10 21:45:00
+2026-12-10,UTA,"Bufkin, Kobe",OUT,2026-12-10 21:45:00
+2026-12-10,UTA,"Green, Josh",OUT,2026-12-10 21:45:00
+2026-12-10,UTA,"Ingram, Harrison",OUT,2026-12-10 21:45:00
+2026-12-10,UTA,"Jackson Jr., Jaren",OUT,2026-12-10 21:45:00
+2026-12-10,UTA,"Markkanen, Lauri",AVAILABLE,2026-12-10 21:45:00
+2026-12-10,UTA,"Mykhailiuk, Svi",OUT,2026-12-10 21:45:00
 2026-12-10,WAS,"Champagnie, Justin",OUT,2026-12-09 17:30:00
 2026-12-10,WAS,"Okpara, Felix",OUT,2026-12-09 17:30:00
 2026-12-10,WAS,"Vukcevic, Tristan",OUT,2026-12-09 17:30:00
