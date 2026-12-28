@@ -22253,6 +22253,11 @@ game_date,team,player_name,status,report_datetime
 2026-12-28,BOS,"Cenac Jr., Christopher",QUESTIONABLE,2026-12-27 18:00:00
 2026-12-28,BOS,"Mitchell, Dillon",QUESTIONABLE,2026-12-27 18:00:00
 2026-12-28,BOS,"Williams, Amari",QUESTIONABLE,2026-12-27 18:00:00
+2026-12-28,CLE,"Austin, Zack",OUT,2026-12-28 13:00:00
+2026-12-28,CLE,"Omier, Norchad",OUT,2026-12-28 13:00:00
+2026-12-28,CLE,"Tomlin, Nae'Qwan",OUT,2026-12-28 13:00:00
+2026-12-28,CLE,"Tyson, Jaylon",OUT,2026-12-28 13:00:00
+2026-12-28,CLE,"Udeh Jr., Ernest",OUT,2026-12-28 13:00:00
 2026-12-28,NOP,"Dia, Malik",OUT,2026-12-27 16:15:00
 2026-12-28,NOP,"Johnson, AJ",OUT,2026-12-27 16:15:00
 2026-12-28,NOP,"Pierre Jr., Jaron",OUT,2026-12-27 16:15:00
@@ -22265,3 +22270,9 @@ game_date,team,player_name,status,report_datetime
 2026-12-28,TOR,"Jackson-Davis, Trayce",OUT,2026-12-27 16:15:00
 2026-12-28,TOR,"Key, Tyreke",OUT,2026-12-27 16:15:00
 2026-12-28,TOR,"Leonard, Kawhi",OUT,2026-12-27 16:15:00
+2026-12-28,TOR,"Barnes, Scottie",OUT,2026-12-28 13:00:00
+2026-12-28,TOR,"Battle, Jamison",QUESTIONABLE,2026-12-28 13:00:00
+2026-12-28,TOR,"Bittle, Nate",PROBABLE,2026-12-28 13:00:00
+2026-12-28,TOR,"Jackson-Davis, Trayce",OUT,2026-12-28 13:00:00
+2026-12-28,TOR,"Key, Tyreke",OUT,2026-12-28 13:00:00
+2026-12-28,TOR,"Leonard, Kawhi",OUT,2026-12-28 13:00:00
